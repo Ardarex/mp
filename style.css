@@ -4,3 +4,35 @@
 @media(max-width:1050px){nav{gap:12px}nav a{font-size:11px}.feature-grid{grid-template-columns:repeat(2,1fr)}.pricing-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.site-header{height:70px;padding:0 5vw}.mobile-menu{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:#0d1420;padding:20px 6vw;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.header-actions{gap:9px}.login-link{display:none}.hero{grid-template-columns:1fr;padding-top:75px}.hero-visual{height:380px}.orbit{width:330px;height:330px}.orbit-two{width:260px;height:260px}.float-one{right:0}.float-two{left:0}.trust-strip{flex-wrap:wrap;justify-content:center}.trust-strip span{width:100%;text-align:center}.section{padding:75px 6vw}.section-heading{display:block}.section-heading p{margin-top:20px}.feature-grid,.pricing-grid,.account-section,.market-band{grid-template-columns:1fr}.market-art{height:300px}.account-section{gap:35px}.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-bottom div{flex-wrap:wrap}.cookie-banner{align-items:flex-start;flex-direction:column}.cookie-actions{width:100%}.cookie-actions .button{flex:1}.price-card ul{min-height:0}}
 @media(max-width:420px){.header-actions .button{padding:8px 10px}.language-select{padding:7px 4px}.hero-actions{gap:15px;flex-wrap:wrap}.visual-card{transform:scale(.88) rotate(-5deg)}.float-one{top:20px}.float-two{bottom:15px}.feature-grid,.pricing-grid{grid-template-columns:1fr}}
+
+/* KREO premium motion layer */
+html{scroll-behavior:smooth}
+.hero-visual{perspective:1000px}
+.visual-card{animation:kreofloat 7s ease-in-out infinite;transform-style:preserve-3d}
+.orbit-one{animation:kreospin 34s linear infinite}
+.orbit-two{animation:kreospin 46s linear infinite reverse}
+.floating-card{animation:kreofloat 5.5s ease-in-out infinite}
+.float-two{animation-delay:-2.2s}
+.feature-card,.price-card,.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.feature-card.visible,.price-card.visible,.reveal.visible{opacity:1;transform:translateY(0)}
+.feature-card:hover,.price-card:hover{box-shadow:0 18px 55px #0007;border-color:#58a5ff80}
+.button{position:relative;overflow:hidden}
+.button:after{content:"";position:absolute;top:-60%;left:-70%;width:45%;height:220%;background:#ffffff55;transform:rotate(25deg);transition:left .55s}
+.button:hover:after{left:130%}
+@keyframes kreofloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes kreospin{to{transform:rotate(360deg)}}
+.subhero{position:relative;overflow:hidden}
+.subhero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;top:-150px;background:#4d9dff18;filter:blur(70px);pointer-events:none}
+.account-section{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;padding:90px 8vw;background:radial-gradient(ellipse at 12% 30%,#1b477125,transparent 42%)}
+.form-panel{background:#0d1521;border:1px solid rgba(242,245,251,.13);border-radius:17px;padding:30px}
+.form-tabs{display:flex;gap:22px;border-bottom:1px solid rgba(242,245,251,.13);padding-bottom:15px;margin-bottom:20px}
+.form-tabs a{font-size:12px;color:#9ba8bd}.form-tabs a.active{color:#58a5ff}
+.account-copy h1{font-size:clamp(44px,5.5vw,70px);line-height:1.08;letter-spacing:-2px}
+.account-copy p{color:#9ba8bd;max-width:440px}
+.text-button{display:block;background:none;border:0;color:#58a5ff;cursor:pointer;margin:12px auto;font-size:11px}
+.legal-content{max-width:900px;margin:auto;padding:35px 8vw 100px}
+.legal-content h2{font:700 19px Manrope;margin:35px 0 10px}
+.legal-content p{color:#9ba8bd;font-size:13px;line-height:1.9}
+.legal-warning{padding:14px 17px;border-left:2px solid #eab97a;background:#eab97a10;color:#d7c19f!important}
+@media(max-width:760px){.account-section{grid-template-columns:1fr;padding:65px 6vw}.form-panel{padding:22px}.feature-card,.price-card,.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.feature-card,.price-card,.reveal{opacity:1;transform:none}}
